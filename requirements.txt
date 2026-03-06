@@ -1,0 +1,12 @@
+# FreeSurfer Helper - Python dependencies
+#
+# The app uses only the Python standard library (tkinter, subprocess, pathlib,
+# queue, threading, os, shutil). No pip packages are required to run it.
+#
+# On Ubuntu/Debian, install Tkinter support (not available via pip):
+#   sudo apt install python3-tk
+#
+# Optional: install PyInstaller to build a standalone executable:
+#   pip install pyinstaller
+#   pyinstaller --onefile --windowed app.py
+pyinstaller>=6.0.0
