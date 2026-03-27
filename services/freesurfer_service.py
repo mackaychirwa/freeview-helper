@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import re
 from pathlib import Path
 
 from core.command_runner import CommandRunner
@@ -17,6 +18,16 @@ class FreeSurferService:
     def __init__(self, runner: CommandRunner, logger: Logger) -> None:
         self._runner = runner
         self._logger = logger
+
+    def _sanitize_subject_id(self, subject_id: str) -> str:
+        """
+        Make subject_id safe for FreeSurfer / shell usage.
+        Example:
+            T1_(mirage)_sd -> T1_mirage_sd
+        """
+        subject_id = re.sub(r"[^a-zA-Z0-9_-]", "_", subject_id)
+        subject_id = re.sub(r"_+", "_", subject_id)
+        return subject_id.strip("_")
 
     def import_nifti(
         self,
@@ -40,7 +51,10 @@ class FreeSurferService:
         if not nifti_file.is_file():
             self._logger.log("Error: Selected NIfTI file does not exist.")
             return
-        if not (str(nifti_file).lower().endswith(".nii") or str(nifti_file).lower().endswith(".nii.gz")):
+        if not (
+            str(nifti_file).lower().endswith(".nii")
+            or str(nifti_file).lower().endswith(".nii.gz")
+        ):
             self._logger.log("Error: Selected file is not a NIfTI (.nii or .nii.gz).")
             return
 
@@ -49,6 +63,9 @@ class FreeSurferService:
                 "Error: FreeSurfer recon-all not found on PATH. Please install FreeSurfer and configure your environment."
             )
             return
+
+        # sanitize subject id
+        subject_id = self._sanitize_subject_id(subject_id)
 
         cmd = ["recon-all", "-i", str(nifti_file), "-s", subject_id]
         env = os.environ.copy()
@@ -78,6 +95,9 @@ class FreeSurferService:
         if not subject_id:
             self._logger.log("Error: Subject ID is required.")
             return
+
+        # sanitize subject id
+        subject_id = self._sanitize_subject_id(subject_id)
 
         subject_dir = subjects_dir / subject_id
         if subject_dir.exists() and skip_if_processed:
@@ -123,6 +143,9 @@ class FreeSurferService:
             self._logger.log("Error: Subject ID is required.")
             return
 
+        # sanitize subject id
+        subject_id = self._sanitize_subject_id(subject_id)
+
         subject_dir = subjects_dir / subject_id
         if not subject_dir.exists():
             self._logger.log(
@@ -157,5 +180,3 @@ class FreeSurferService:
                 if lower.endswith(".nii") or lower.endswith(".nii.gz"):
                     return Path(dirpath) / name
         return None
-
-
