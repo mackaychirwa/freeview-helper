@@ -9,7 +9,7 @@ that helps non-technical users run DICOM-to-NIfTI conversion and FreeSurfer
 - **Name**: Mackay Chirwa  
 - **Email**: `mackay01@outlook.com`  
 
-
+b
 ## Why this system was created
 
 Running FreeSurfer from the terminal can be intimidating, especially for
