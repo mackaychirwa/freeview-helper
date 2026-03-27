@@ -8,7 +8,7 @@ that helps non-technical users run DICOM-to-NIfTI conversion and FreeSurfer
 
 - **Name**: Mackay Chirwa  
 - **Email**: `mackay01@outlook.com`  
-- **Phone/WhatsApp**: `+265881315201` / `+265999949922`
+
 
 ## Why this system was created
 
